@@ -1,66 +1,40 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FarmaSalud Laravel
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web desarrollada con Laravel para la gestión de productos farmacéuticos, presentaciones y catálogo de la farmacia FarmaSalud, con autenticación de usuarios y consulta de bitácora de productos modificados.
 
-## About Laravel
+## Vista previa
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Inicio de sesión y registro | Portada y secciones informativas |
+| :---: | :---: |
+| ![Inicio de sesión y registro](docs/screenshots/Diapositiva15.JPG) | ![Portada y secciones informativas](docs/screenshots/Diapositiva16.JPG) |
+| **Gestión CRUD de productos** | **Catálogo de productos** |
+| ![Gestión CRUD de productos](docs/screenshots/Diapositiva17.JPG) | ![Catálogo de productos](docs/screenshots/Diapositiva18.JPG) |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Características principales
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Autenticación de usuarios mediante Laravel UI (inicio de sesión, registro y restablecimiento de contraseña) protegiendo con middleware `auth` las rutas de catálogo y administración.
+- Portada y catálogo (`/home`) con vista modal de detalle por producto, secciones informativas de servicios, quiénes somos y formulario de contacto.
+- Gestión CRUD de **Presentaciones** (nombre).
+- Gestión CRUD de **Productos** (nombre, descripción, marca, precio, URL/ruta de imagen y presentación asociada mediante selector).
+- Módulo de **Productos Modificados** (`bitacora_modificados`) para consultar y eliminar registros mediante peticiones HTTP hacia un servicio REST local (`http://localhost:4000/api`).
+- Paginación de listados, validación en servidor y protección CSRF en formularios.
 
-## Learning Laravel
+## Tecnologías utilizadas
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Backend:** PHP (`^8.0.2`), Laravel (`^9.19`), Laravel UI (`^4.1`), Laravel Sanctum (`^3.0`), Guzzle / `Illuminate\Support\Facades\Http`
+- **Frontend:** Blade, Bootstrap 5 (`^5.2.1`), Sass, Vite (`^3.0.0`), Axios, plantilla Bootstrap estática (`public/css/styles1.css`, `styles2.css`)
+- **Base de datos:** MySQL (migraciones Eloquent para `presentaciones`, `productos` y `productos_modificados`)
+- **Generación de código:** Ibex CRUD Generator (`ibex/crud-generator`)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Contexto y estado del proyecto
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Proyecto académico orientado a la gestión de catálogo e inventario farmacéutico con Laravel y consumo de API externa para bitácora.
 
-## Laravel Sponsors
+Limitaciones comprobadas en el repositorio actual:
+- El módulo `BitacoraModificadosController` depende de una API REST local en `http://localhost:4000/api` que no forma parte de este repositorio.
+- El formulario de contacto en la plantilla (`resources/views/layouts/template.blade.php`) conserva el atributo de marcador de posición `data-sb-form-api-token="API_TOKEN"` sin integración de envío real.
+- Los métodos `down()` de las migraciones personalizadas están vacíos y no se incluyen seeders con datos iniciales ni pruebas automatizadas personalizadas.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## Autor y colaboradores
 
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Daniel Alejandro Arita Leiva** — Desarrollo del proyecto (único contribuyente registrado en el historial Git).
